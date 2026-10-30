@@ -3,7 +3,7 @@ const classButtons = document.querySelector('#class-buttons');
 
 const classes = ['all', 'assassins', 'fighters', 'mages', 'marksmen', 'supports', 'tanks'];
 
-async function loadButtons() {
+function loadButtons() {
 //  <button type="button" id="all" class="btn">All</button>
   classes.forEach(clss => {
     let btn = document.createElement('button');
@@ -13,11 +13,10 @@ async function loadButtons() {
     btn.innerText = `${clss.slice(0, 1).toUpperCase()}${clss.slice(1)}`;
     classButtons.appendChild(btn);
   });
-  return;
 }
 
-(async () => {
-  await loadButtons();
+(() => {
+  loadButtons();
   document.querySelector('#all').addEventListener('click', showAllChampions);
   document.querySelector('#assassins').addEventListener('click', showAssassins);
   document.querySelector('#fighters').addEventListener('click', showFighters);
@@ -27,7 +26,7 @@ async function loadButtons() {
   document.querySelector('#tanks').addEventListener('click', showTanks);
 })();
 
-async function loadAllChampions() {
+function loadAllChampions() {
 //  <div class="frame champion fighter tank">
 //    <div>
 //      <img src="./assets/aatrox.jpg" alt="Aatrox">
@@ -57,9 +56,8 @@ async function loadAllChampions() {
     <div class='rp-price'><img src='./assets/prices/riot_point.png' alt='blue_essence'> ${champion.RP}</div>
   </div>
 </div>`;
-  showcase.appendChild(champ);
+    showcase.appendChild(champ);
   });
-  return;
 }
 
 let allChampions;
@@ -70,8 +68,8 @@ let marksmen;
 let supports;
 let tanks;
 
-(async () => {
-  await loadAllChampions();
+(() => {
+  loadAllChampions();
   allChampions = document.querySelectorAll('.champion');
   assassins = document.querySelectorAll('.assassin');
   fighters = document.querySelectorAll('.fighter');
